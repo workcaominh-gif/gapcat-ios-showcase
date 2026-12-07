@@ -106,7 +106,7 @@ cd gapcat-ios-showcase/snippets
 
 Expected last line of output: `PASS: alarm gate (71 checks)`. The script runs `swiftc -O Sources/*.swift Tests/alarmgate/main.swift` into a temp folder and executes it. It needs `zsh` (the macOS default).
 
-**Rebuild the demo video (optional).** Needs Python 3 with Pillow (`pip install pillow`) and `ffmpeg` on the PATH, plus macOS fonts at `/System/Library/Fonts/Supplemental/`:
+**Rebuild the demo video (optional).** Needs Python 3 with Pillow (tested with Pillow 13.0.0; `python3 -m venv .venv && . .venv/bin/activate && pip install pillow`) and `ffmpeg` on the PATH, plus macOS fonts at `/System/Library/Fonts/Supplemental/`:
 
 ```sh
 cd gapcat-ios-showcase
