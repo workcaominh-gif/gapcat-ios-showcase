@@ -6,6 +6,10 @@ This repo is a showcase, not the app source. The app is a commercial product, an
 
 ## Demo
 
+![Gap Cat walkthrough](media/demo.gif)
+
+**Video:** [media/demo.mp4](media/demo.mp4) (24 s, 960x540). This is a screenshot walkthrough, not a screen recording: captioned pans over the Simulator screenshots below. No clean recording of the app exists on the author's machine; the one full Simulator recording shows third-party YouTube dashcam clips and is not published. To regenerate: `python3 scripts/make_walkthrough.py` (see How to run).
+
 ![Gap Cat screens](media/preview.jpg)
 
 Left to right: home, trip log, settings, collision settings with the model picker, cabin alert. These are iOS Simulator captures from 05/12/2026 (build 910 line, iPhone 16e) with demo trip data; the model list in the picker is the one from that build, not the 1.2 list. The Simulator has no camera, so driving screens cannot be captured there.
@@ -90,11 +94,23 @@ Source for the list and thresholds: `ios/DistanceCamera/Models/FCW/fcw_models_ma
 
 ## How to run
 
-The app cannot be built from this repo. The Swift files in `snippets/` compile on their own (Foundation only, no Core ML, no Xcode project):
+**Install the app (iPhone).** Needs an iPhone; the minimum iOS version is on the App Store page (not stated in this repo). Open <https://apps.apple.com/vn/app/gap-cat/id6817267633> on the phone and tap Get. Or on a Mac with the App Store: `open "https://apps.apple.com/vn/app/gap-cat/id6817267633"`. The driving screens need camera and location permission and a phone mounted on the dashboard.
+
+**Compile and run the Swift snippets (Mac).** Tested with Xcode command-line tools (Apple Swift 6.4.2 on macOS), Foundation only, no network, no model, no Simulator:
 
 ```sh
-cd snippets
-./scripts/run_tests.sh      # swiftc + the alarm-gate checks; last output: "PASS: alarm gate (71 checks)"
+git clone https://github.com/workcaominh-gif/gapcat-ios-showcase.git
+cd gapcat-ios-showcase/snippets
+./scripts/run_tests.sh
+```
+
+Expected last line of output: `PASS: alarm gate (71 checks)`. The script runs `swiftc -O Sources/*.swift Tests/alarmgate/main.swift` into a temp folder and executes it. It needs `zsh` (the macOS default).
+
+**Rebuild the demo video (optional).** Needs Python 3 with Pillow (`pip install pillow`) and `ffmpeg` on the PATH, plus macOS fonts at `/System/Library/Fonts/Supplemental/`:
+
+```sh
+cd gapcat-ios-showcase
+python3 scripts/make_walkthrough.py     # writes media/demo.mp4 (about 0.5 MB) and media/demo.gif (about 3 MB)
 ```
 
 `snippets/Sources/` holds the alert logic as it is in the app (`AlertCore`, `AlertPrioritiser`, `AlertInterlock`, `AlarmGate`, `FCWArbiter`, `AEBGate`, `TrajectoryThreat`, thresholds and the model manifest parser). They are excerpts: comments refer to the app's own test folders that are not published, and the Vietnamese strings are the app's callout text. The arbiter's own test needs the app's manifest and is not included.
