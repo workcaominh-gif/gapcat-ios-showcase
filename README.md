@@ -6,7 +6,11 @@ This repo is a showcase, not the app source. The app is a commercial product, an
 
 ## Demo
 
-![Gap Cat walkthrough](media/demo.gif)
+<!-- inline-videos -->
+**Demo** ([full-quality file](media/demo.mp4))
+
+https://github.com/user-attachments/assets/dff79676-b32a-4c67-8375-77b01cc63373
+
 
 **Video:** [media/demo.mp4](media/demo.mp4) (24 s, 960x540). This is a screenshot walkthrough, not a screen recording: captioned pans over the Simulator screenshots below. No clean recording of the app exists on the author's machine; the one full Simulator recording shows third-party YouTube dashcam clips and is not published. To regenerate: `python3 scripts/make_walkthrough.py` (see How to run).
 
